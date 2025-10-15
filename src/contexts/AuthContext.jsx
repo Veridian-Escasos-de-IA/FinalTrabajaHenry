@@ -58,14 +58,16 @@ export const AuthProvider = ({ children }) => {
 }; */
 
 // src/contexts/AuthContext.jsx
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import supabase from '../services/dbConnection'; // Asegúrate de tener esta importación
 
+// Exportar el contexto para que otros módulos puedan importarlo
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null); // user contains { id, role, ... }
+  // Track authentication status separately so components like Login can react to changes.
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // Función para cargar información del empleado desde la BD
@@ -142,16 +144,16 @@ export const AuthProvider = ({ children }) => {
           // Enriquecer los datos del usuario con información de BD
           const enrichedUser = await enrichUserData(parsedUser);
           
-          setIsAuthenticated(true);
           setUser(enrichedUser);
+          setIsAuthenticated(true);
           
           // Actualizar localStorage con los datos enriquecidos
           localStorage.setItem('user', JSON.stringify(enrichedUser));
         } catch (error) {
           console.error('Error procesando datos de usuario:', error);
           // En caso de error, usar los datos básicos
-          setIsAuthenticated(true);
           setUser(JSON.parse(userData));
+          setIsAuthenticated(true);
         }
       }
       setLoading(false);
@@ -167,41 +169,37 @@ export const AuthProvider = ({ children }) => {
       
       localStorage.setItem('user', JSON.stringify(enrichedUser));
       localStorage.setItem('isAuthenticated', 'true');
-      setIsAuthenticated(true);
       setUser(enrichedUser);
+      setIsAuthenticated(true);
     } catch (error) {
       console.error('Error en login:', error);
       // Si hay error, guardar los datos básicos
       localStorage.setItem('user', JSON.stringify(userData));
       localStorage.setItem('isAuthenticated', 'true');
-      setIsAuthenticated(true);
       setUser(userData);
+      setIsAuthenticated(true);
     }
   };
 
   const logout = () => {
     localStorage.removeItem('user');
     localStorage.removeItem('isAuthenticated');
-    setIsAuthenticated(false);
     setUser(null);
+    setIsAuthenticated(false);
   };
 
+  // Comprueba si el usuario tiene el rol especificado
   const hasRole = (role) => {
     return user?.rol === role;
   };
 
-  const value = {
-    isAuthenticated,
-    user,
-    loading,
-    login,
-    logout,
-    hasRole
-  };
-
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout, hasRole, loading }}>
       {children}
     </AuthContext.Provider>
   );
+};
+
+export const useAuth = () => {
+  return useContext(AuthContext);
 };

@@ -8,6 +8,7 @@ import DashboardSeccion from './EmpleadoSecciones/DashboardSeccion';
 import VerTareas from './EmpleadoSecciones/VerTareas';
 import InformeTrabajo from './EmpleadoSecciones/InformeTrabajo';
 import MandarEvidencia from './EmpleadoSecciones/MandarEvidencia';
+import ComunicacionSeccion from './EmpleadoSecciones/ComunicacionSeccion';
 
 const EmpleadoDashboard = () => {
   const { user, logout } = useAuth();
@@ -24,6 +25,7 @@ const EmpleadoDashboard = () => {
     { id: 'tareas', label: 'Ver Tareas', icon: '✅' },
     { id: 'informe', label: 'Informe de Trabajo', icon: '📋' },
     { id: 'evidencia', label: 'Mandar Evidencia', icon: '📎' },
+    { id: 'comunicacion', label: 'Comunicación', icon: '💬' },
   ];
 
   const renderContent = () => {
@@ -36,6 +38,8 @@ const EmpleadoDashboard = () => {
         return <InformeTrabajo />;
       case 'evidencia':
         return <MandarEvidencia />;
+      case 'comunicacion':
+        return <ComunicacionSeccion />;
       default:
         return <DashboardSeccion />;
     }

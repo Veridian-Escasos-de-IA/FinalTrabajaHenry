@@ -134,6 +134,18 @@ class NotificacionesService {
     }
   }
 
+  /**
+   * Alias que crea una notificación individual para un usuario. Esta función
+   * mantiene compatibilidad con componentes que invocan crearNotificacion con
+   * (id_usuario, titulo, mensaje).
+   * @param {string|number} id_usuario
+   * @param {string} titulo
+   * @param {string} mensaje
+   */
+  async crearNotificacion(id_usuario, titulo, mensaje) {
+    return this.crearNotificacionIndividual(id_usuario, titulo, mensaje);
+  }
+
   // Obtener residentes para el select
   async obtenerResidentes() {
     try {
@@ -310,6 +322,27 @@ class NotificacionesService {
       .subscribe();
 
     return channel;
+  }
+
+  /**
+   * Marca una notificación como leída estableciendo la columna leido_at a la fecha actual.
+   * Si el identificador no existe o se produce un error, se devuelve success=false.
+   * @param {string|number} id_notificacion
+   * @returns {Promise<{success: boolean, data?: any, error?: string}>}
+   */
+  async marcarNotificacionLeida(id_notificacion) {
+    try {
+      const { data, error } = await this.supabase
+        .from('notificacion')
+        .update({ leido_at: new Date().toISOString() })
+        .eq('id_notificacion', id_notificacion)
+        .select();
+      if (error) throw error;
+      return { success: true, data };
+    } catch (error) {
+      console.error('Error al marcar notificación como leída:', error);
+      return { success: false, error: error.message };
+    }
   }
 }
 

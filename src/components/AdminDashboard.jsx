@@ -10,8 +10,11 @@ import {
   NotificacionesSeccion,
   PersonalSeccion,
   IncidentesSeccion,
-  ResidentesSeccion
+  ResidentesSeccion,
 } from './AdminSecciones';
+
+// Importar la sección de comunicación para admin
+import ComunicacionSeccion from './AdminSecciones/ComunicacionSeccion';
 const AdminDashboard = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -29,6 +32,7 @@ const AdminDashboard = () => {
     { id: 'servicios', label: 'Servicios', icon: '🔧' }, // Cambiado de 'mantenimiento'
     { id: 'incidentes', label: 'Incidentes', icon: '🚨' },
     { id: 'notificaciones', label: 'Notificaciones', icon: '🔔' },
+    { id: 'comunicacion', label: 'Comunicación', icon: '💬' },
     ];
 
   const renderContent = () => {
@@ -41,6 +45,8 @@ const AdminDashboard = () => {
         return <ServiciosSeccion />;
       case 'notificaciones':
         return <NotificacionesSeccion />;
+      case 'comunicacion':
+        return <ComunicacionSeccion />;
       case 'personal':
         return <PersonalSeccion />;
       case 'incidentes':

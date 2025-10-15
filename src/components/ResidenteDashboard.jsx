@@ -8,8 +8,11 @@ import {
   DashboardSeccion,
   MantenimientoSeccion,
   ReservasSeccion,
-  PagosSeccion
+  PagosSeccion,
 } from './ResidenteSecciones';
+
+// Importar sección de comunicación para residente
+import ComunicacionSeccion from './ResidenteSecciones/ComunicacionSeccion';
 
 const ResidenteDashboard = () => {
   const { user, logout } = useAuth();
@@ -26,6 +29,7 @@ const ResidenteDashboard = () => {
     { id: 'mantenimiento', label: 'Mantenimiento', icon: '🔧' },
     { id: 'reservas', label: 'Reservas', icon: '📅' },
     { id: 'pagos', label: 'Pagos', icon: '💳' },
+    { id: 'comunicacion', label: 'Comunicación', icon: '💬' },
   ];
 
   const renderContent = () => {
@@ -38,6 +42,8 @@ const ResidenteDashboard = () => {
         return <ReservasSeccion />;
       case 'pagos':
         return <PagosSeccion />;
+      case 'comunicacion':
+        return <ComunicacionSeccion />;
       default:
         return (
           <div className="p-6">
